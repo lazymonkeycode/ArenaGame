@@ -18,11 +18,17 @@ const UserSchema = new Schema({
   failedLoginAttempts: { type: Number, default: 0 },
   lockUntil: { type: Date, default: null },
 
+  //terminos 
+  terms: { type: Boolean, default: false },
+  privacy: { type: Boolean, default: false },
+    
   // Tokens
   refreshTokens: [
     {
       token: String,
-      createdAt: { type: Date, default: Date.now }
+      createdAt: { type: Date, default: Date.now },
+      userAgent: String,
+      ip: String
     }
   ],
 

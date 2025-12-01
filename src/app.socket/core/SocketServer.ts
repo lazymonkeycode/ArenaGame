@@ -6,7 +6,7 @@ import registerUsersEvents from "../modules/users/user.events";
 import registerFriendsEvents from "../modules/friends/friends.events";
 import registerCallsEvents from "../modules/calls/calls.evetns"; */
 import { AuthSocket } from "../../types/authSocket";
-
+import registerMatchEvents from "../modules/matchmakng/matchmakin.events";
 export class SocketServer {
   private io: Server;
   private connections: ConnectionManager;
@@ -16,20 +16,25 @@ export class SocketServer {
     this.connections = new ConnectionManager();
   }
 
-  init() {
+  init(gameServer:any) {
     this.io.use(async(socket,next)=>await authMiddleware(socket as AuthSocket,next));
 
     this.io.on("connection", (socket) => {
-      this.connections.add(socket as AuthSocket);
-
+      const  authSocket = socket as AuthSocket
+      
+      this.connections.add(authSocket);
       // Registrar eventos de cada módulo
-      registerUsersEvents({io:this.io,socket: socket as AuthSocket,connections: this.connections});
+      registerUsersEvents({io:this.io,socket: authSocket,connections: this.connections});
    /*    registerMessagesEvents(this.io, socket, this.connections);
       registerFriendsEvents(this.io, socket, this.connections);
       registerCallsEvents(this.io, socket, this.connections); */
-
+      registerMatchEvents({io:this.io,socket: authSocket,connections: this.connections,gameServer:null})
+      
+      
+      
+      
       socket.on("disconnect", () => {
-        this.connections.remove(socket as AuthSocket);
+        this.connections.remove(authSocket);
       });
     });
   }

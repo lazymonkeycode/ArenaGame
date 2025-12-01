@@ -9,11 +9,11 @@ interface QueuePlayer {
 
 const queue: QueuePlayer[] = [];
 
-export default function registerMatchEvents(
-  io: IOServer,
+export default function registerMatchEvents({io,socket,connections,gameServer}:
+ { io: IOServer,
   socket: AuthSocket,
   connections: ConnectionManager,
-  gameServer: any // <-- referencia al servidor de Colyseus
+  gameServer: any} // <-- referencia al servidor de Colyseus
 ) {
 
   // 🚀 Player inicia matchmaking

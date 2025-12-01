@@ -9,7 +9,7 @@ export interface AuthSocket extends Socket {
 
 
 export interface AuthTokenPayload extends IUser {
- 
+  userId: string;
   iat: number;
   exp: number;
 }
