@@ -5,8 +5,17 @@ import { Player } from "../schema/Player";
 export class BattleRoom extends Room<State> {
   fixedTimeStep = 1000 / 30; // 30 FPS servidor
 
-  onCreate() {
+  onCreate(options: any) {
     this.setState(new State());
+
+   
+    this.maxClients = 3; 
+    // Guardamos los equipos enviados por MatchQueue
+    this.state.team1 = options.team1;
+    this.state.team2 = options.team2;
+
+    console.log("🟦 Team 1:", this.state.team1);
+    console.log("🟥 Team 2:", this.state.team2);
 
     // recibir inputs del cliente
     this.onMessage("input", (client, input) => {
@@ -38,9 +47,24 @@ export class BattleRoom extends Room<State> {
     });
   }
 
-  onJoin(client: Client) {
-    this.state.createPlayer(client.sessionId);
+  onJoin(client: Client, options: any) {
+/*     const userId = options.userId;
+    const queueType = options.queueType;
+ */
+
+    console.log("unidoooooooooooooo clienteeeeeeeeeeee",this.state.team1,this.state.team2)
+    //crear jugadorrrrrrrr!!!!
+
+/*     this.state.createPlayer(client.sessionId, userId, queueType);
     console.log("Jugador conectado:", client.sessionId);
+ */
+    //enviar mensagee a los clientes
+    /* this.state.team1.forEach((userId) => {
+      const target = [...this.clients].find(
+        (c) => c.userData.userId === userId
+      );
+      target?.send("teamMessage", { text: "Vamos Team 1!" });
+    }); */
   }
 
   onLeave(client: Client) {

@@ -8,7 +8,7 @@ export async function authRequired(req: Request, res: Response, next: NextFuncti
     
    
     const authHeader = req.headers.authorization;
-     console.log(authHeader)
+    // console.log(authHeader)
    
     if (!authHeader) return res.status(401).json({ error: "No token provided" });
 
@@ -24,7 +24,7 @@ export async function authRequired(req: Request, res: Response, next: NextFuncti
     console.log(decoded,"decoded");
     
     // Guardamos el ID del usuario en la request
-    (req as any).userId = decoded.userId;
+    (req as any).userId = decoded.data.userId;
 
     next();
   } catch (err:any) {

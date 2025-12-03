@@ -1,83 +1,63 @@
 import type { Server as IOServer, Socket } from "socket.io";
 import type { AuthSocket } from "../../../types/authSocket";
 import type { ConnectionManager } from "../../core/ConnectionManager";
-
+import { matchMaker } from "colyseus";
+import { MatchQueue } from "./MatchQueue";
 interface QueuePlayer {
   socket: AuthSocket;
   userId: string;
 }
 
-const queue: QueuePlayer[] = [];
+  const matchQueue1v1 = new MatchQueue("1v1");
+  
+  const matchQueue2v2 = new MatchQueue("2v2");
+ 
+  const matchQueue3v3 = new MatchQueue("3v3");
 
-export default function registerMatchEvents({io,socket,connections,gameServer}:
+
+
+export default function registerMatchmakingEvents({io,socket,connections}:
  { io: IOServer,
   socket: AuthSocket,
   connections: ConnectionManager,
   gameServer: any} // <-- referencia al servidor de Colyseus
 ) {
 
+
+
+  //console.log(gameServer,"gameServer")
   // 🚀 Player inicia matchmaking
-  socket.on("match:find", () => {
+  socket.on("match:find", (data) => {
     const userId = socket.user._id.toString();
-
+    const queueType = data.mode;
     // Evitar duplicados
-    if (queue.find((p) => p.userId === userId)) return;
+    console.log(queueType,"queueType")
+    if(queueType == "1v1") matchQueue1v1.addPlayer({ socket, userId});
 
-    queue.push({ socket, userId });
-    console.log("Queue:", queue.map((p) => p.userId));
-
-    // Intentar emparejar
-    tryMatch(io, gameServer);
+    if(queueType == "2v2") matchQueue2v2.addPlayer({ socket,  userId});
+    if(queueType == "3v3") matchQueue3v3.addPlayer({ socket,  userId});
+    
   });
+
+ 
 
   // ❌ Player cancela matchmaking
   socket.on("match:cancel", () => {
-    removeFromQueue(socket.user._id.toString());
+    matchQueue1v1.removeFromQueue(socket.user._id.toString());
+     matchQueue2v2.removeFromQueue(socket.user._id.toString());
+     matchQueue3v3.removeFromQueue(socket.user._id.toString());
+
   });
 
   // Desconexión => sacar de la cola
   socket.on("disconnect", () => {
-    removeFromQueue(socket.user._id.toString());
+     matchQueue1v1.removeFromQueue(socket.user._id.toString());
+     matchQueue2v2.removeFromQueue(socket.user._id.toString());
+     matchQueue3v3.removeFromQueue(socket.user._id.toString());
   });
 }
 
-// 🟩 Remover player de la cola
-function removeFromQueue(userId: string) {
-  const index = queue.findIndex((p) => p.userId === userId);
-  if (index >= 0) queue.splice(index, 1);
-}
 
 
 
-// 🧠 Intentar emparejar 2 jugadores
-async function tryMatch(io: IOServer, gameServer: any) {
-  if (queue.length < 2) return;
 
-  console.log("🎯 Matching players...");
-
-  const p1 = queue.shift()!;
-  const p2 = queue.shift()!;
-
-  try {
-    // 🎮 Crear sala de Colyseus
-    const room = await gameServer.createRoom("battle", {
-      players: [p1.userId, p2.userId]
-    });
-
-    console.log("🔥 Room creada:", room.roomId);
-
-    // Notificar a los jugadores
-    p1.socket.emit("match:found", {
-      roomId: room.roomId,
-      endpoint: room.publicAddress,
-    });
-
-    p2.socket.emit("match:found", {
-      roomId: room.roomId,
-      endpoint: room.publicAddress,
-    });
-
-  } catch (err) {
-    console.error("Error creating room:", err);
-  }
-}

@@ -8,6 +8,11 @@ export class ConnectionManager {
     this.clients.set(userId, socket);
   }
 
+  length() {
+    return this.clients.size;
+  }
+
+
   remove(socket: AuthSocket) {
     const userId = socket.user._id.toString();
     this.clients.delete(userId);

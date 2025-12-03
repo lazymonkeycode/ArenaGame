@@ -19,7 +19,7 @@ class RegisterAction {
     try {
       const { email, username, password, terms } = req.body;
 
-      await this.validateUser(email, username, terms);
+      await this.validateUser( username,email, terms);
 
       await this.hashPassword(password);
 
@@ -72,7 +72,7 @@ class RegisterAction {
         //generarte hash for link
         const verificationToken =await TokenService.generateToken(
           { code: verificationCode },
-          this.user._id.toString(),
+          "verify secret",
           "5m"
         );
 
@@ -104,6 +104,8 @@ class RegisterAction {
   }
 
   async validateUser(username: string, email: string, terms: boolean) {
+    this.user = {}
+ 
     if (!terms)
       throw new AuthError("You may accept terms and conditions", {
         terms: "Debes aceptar los terminos y condiciones",

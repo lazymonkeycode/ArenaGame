@@ -51,7 +51,7 @@ export const registerValidationRules = [
     .withMessage("El email es obligatorio")
     .isEmail().withMessage("Email inválido")
     .custom(async (value:string) => {
-      const user = await User.findOne({ email: value }).select("_id");
+      const user = await User.findOne({ email: value }).select("_id email");
       if (!user) {
         throw new Error("No existe ningún usuario con este email");
       }

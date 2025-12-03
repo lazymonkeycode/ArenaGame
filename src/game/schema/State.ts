@@ -4,8 +4,12 @@ import { Player } from "./Player";
 export class State extends Schema {
   @type({ map: Player }) players = new MapSchema<Player>();
 
-  createPlayer(id: string) {
-    this.players.set(id, new Player());
+    @type(["string"]) team1 = [];
+  @type(["string"]) team2 = [];
+  @type("string") queueType = "";
+
+  createPlayer(id: string,userId:string,username:"pepe"="pepe") {
+    this.players.set(id, new Player(userId,1,username));
   }
 
   removePlayer(id: string) {

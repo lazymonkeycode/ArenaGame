@@ -1,6 +1,7 @@
 import { Router } from "express";
 import authRoutes from "./auth.routes";
 import userRoutes from "./user.routes";
+import playerRoutes from './player.routes'
 /* import clienteRoutes from "./clienteRoutes";
 import prestamoRoutes from "./prestamoRoutes";
 import pagoRoutes from "./pagoRoutes";
@@ -13,6 +14,8 @@ const apiRouter = Router();
 // Aquí montamos todos los routers secundarios
 apiRouter.use("/auth", authRoutes);
 apiRouter.use("/users", userRoutes);
+apiRouter.use("/players", playerRoutes);
+
 /* apiRouter.use("/clientes", clienteRoutes);
 apiRouter.use("/prestamos", prestamoRoutes);
 apiRouter.use("/pagos", pagoRoutes);

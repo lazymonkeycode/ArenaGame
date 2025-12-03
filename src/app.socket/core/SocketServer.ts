@@ -6,7 +6,7 @@ import registerUsersEvents from "../modules/users/user.events";
 import registerFriendsEvents from "../modules/friends/friends.events";
 import registerCallsEvents from "../modules/calls/calls.evetns"; */
 import { AuthSocket } from "../../types/authSocket";
-import registerMatchEvents from "../modules/matchmakng/matchmakin.events";
+import registerMatchMakingEvents from "../modules/matchmakng/matchmakin.events";
 export class SocketServer {
   private io: Server;
   private connections: ConnectionManager;
@@ -17,10 +17,15 @@ export class SocketServer {
   }
 
   init(gameServer:any) {
+
+    
     this.io.use(async(socket,next)=>await authMiddleware(socket as AuthSocket,next));
 
     this.io.on("connection", (socket) => {
       const  authSocket = socket as AuthSocket
+      
+      console.log("client conencted ",authSocket.user._id)
+      console.log("total clients",this.connections.length())
       
       this.connections.add(authSocket);
       // Registrar eventos de cada módulo
@@ -28,7 +33,7 @@ export class SocketServer {
    /*    registerMessagesEvents(this.io, socket, this.connections);
       registerFriendsEvents(this.io, socket, this.connections);
       registerCallsEvents(this.io, socket, this.connections); */
-      registerMatchEvents({io:this.io,socket: authSocket,connections: this.connections,gameServer:null})
+      registerMatchMakingEvents({io:this.io,socket: authSocket,connections: this.connections,gameServer})
       
       
       

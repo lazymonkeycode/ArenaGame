@@ -22,7 +22,7 @@ class UserController {
             
             const userId = (req as any).userId;
 
-            console.log(userId,"userId")
+            //console.log(userId,"userId")
                 
             this.user = await User.findById(userId).select("_id username email roles emailVerified terms privacy");
                 

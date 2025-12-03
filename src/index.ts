@@ -46,6 +46,8 @@ gameServer.listen(3001, () => {
 
 
 
+
+
 // Registrar tu sala
 //gameServer.define("battle", BattleRoom);
 
@@ -86,7 +88,7 @@ const __dirname = path.dirname(__filename) */
 const PORT = process.env.SERVER_PORT || 3000;
 
 server.listen(PORT, () => {
-  console.log(`🚀 Servidor Colyseus escuchando en ws://localhost:${PORT}`);
+  console.log(`🚀 app socket escuchando en ws://localhost:${PORT}`);
 });
 
 

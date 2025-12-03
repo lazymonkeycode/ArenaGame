@@ -30,7 +30,7 @@ class ResendAction {
               //generarte hash for link
               const verificationToken = await TokenService.generateToken(
                 { code: verificationCode },
-                this.user._id.toString(),
+                "verify secret",
                 "5m"
               );
 

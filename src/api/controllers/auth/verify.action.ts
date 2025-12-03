@@ -39,6 +39,7 @@ class VerifyAction {
       );
 
       return;
+
     } catch (error) {
       next(error);
     }
@@ -64,12 +65,13 @@ class VerifyAction {
 
     //console.log(verificationCode,"verification")
     //decodificamos el token de verificacion del suaurio
-    const payload = await TokenService.verifyToken(verificationToken,true,"TOken secret") 
+    const payload = await TokenService.verifyToken(verificationToken,true,"verify secret") 
 
       console.log(payload,"payload")
 
+      const payloadCode =  payload.decoded.data.code
       
-     if (payload && payload.decoded  && payload.decoded.code != verificationCode){
+     if (  payloadCode != verificationCode){
 
       ApiResponse.error(res,{},"Invalid verification code",400)
      }
