@@ -7,16 +7,15 @@ export class BattleRoom extends Room<State> {
 
   onCreate(options: any) {
     this.setState(new State());
-
-   
-    this.maxClients = 3; 
+   // console.log(options,"options")
+    this.maxClients =6; 
     // Guardamos los equipos enviados por MatchQueue
     this.state.team1 = options.team1;
     this.state.team2 = options.team2;
 
-    console.log("🟦 Team 1:", this.state.team1);
+  /*   console.log("🟦 Team 1:", this.state.team1);
     console.log("🟥 Team 2:", this.state.team2);
-
+ */
     // recibir inputs del cliente
     this.onMessage("input", (client, input) => {
       const player = this.state.players.get(client.sessionId);
@@ -47,24 +46,42 @@ export class BattleRoom extends Room<State> {
     });
   }
 
+   onUncaughtException (err: Error, methodName: string) {
+        console.error("An error ocurred in", methodName, ":", err);
+       // err.cause // original unhandled error
+        err.message // original error message
+    }
   onJoin(client: Client, options: any) {
-/*     const userId = options.userId;
-    const queueType = options.queueType;
- */
 
-    console.log("unidoooooooooooooo clienteeeeeeeeeeee",this.state.team1,this.state.team2)
-    //crear jugadorrrrrrrr!!!!
-
-/*     this.state.createPlayer(client.sessionId, userId, queueType);
     console.log("Jugador conectado:", client.sessionId);
- */
+  
+    const userId = options.userId;
+    const username = options.username || "pepe";
+    const queueType = options.queueType;
+
+    const team = this.state.team1.includes(userId) ? 1 : 2;
+
+    this.state.createPlayer(client.sessionId, userId, username,team);
+  
+    const newPlayer = {
+    userId: options.userId,
+    username: options.username,
+    team, // 1 o 2
+    ready: false,
+  };
+
+  console.log(this.state.players,"this.state.players")
+
+  this.broadcast("match:player-join", newPlayer);
+  
     //enviar mensagee a los clientes
-    /* this.state.team1.forEach((userId) => {
-      const target = [...this.clients].find(
-        (c) => c.userData.userId === userId
-      );
-      target?.send("teamMessage", { text: "Vamos Team 1!" });
-    }); */
+     this.state.players.forEach((player:any) => {
+      if(player.team == team){
+
+        //this.clients.getById(player.id).send("match:player-join", newPlayer)
+        //.send("teamMessage", { text: username+" se ha unido a la sala!" });
+      }
+    }); 
   }
 
   onLeave(client: Client) {

@@ -20,7 +20,7 @@ export default function registerMatchmakingEvents({io,socket,connections}:
  { io: IOServer,
   socket: AuthSocket,
   connections: ConnectionManager,
-  gameServer: any} // <-- referencia al servidor de Colyseus
+} // <-- referencia al servidor de Colyseus
 ) {
 
 
@@ -39,14 +39,12 @@ export default function registerMatchmakingEvents({io,socket,connections}:
     
   });
 
- 
-
   // ❌ Player cancela matchmaking
   socket.on("match:cancel", () => {
+    console.log("match:cancel");
     matchQueue1v1.removeFromQueue(socket.user._id.toString());
      matchQueue2v2.removeFromQueue(socket.user._id.toString());
      matchQueue3v3.removeFromQueue(socket.user._id.toString());
-
   });
 
   // Desconexión => sacar de la cola

@@ -1,14 +1,17 @@
 import jwt from "jsonwebtoken";
 import { JwtPayload } from "jsonwebtoken";
-import { TokenService } from "./jwt/token.service";
+import { TokenService } from "../../domain/services/jwt/token.service";
 
-const ACCESS_SECRET = process.env.ACCESS_SECRET || "access-secret";
-const REFRESH_SECRET = process.env.REFRESH_SECRET || "refresh-secret";
-const FORGOT_SECRET = process.env.REFRESH_SECRET || "forggot-secret";
+const ACCESS_SECRET = process.env.ACCESS_SECRET || "your_secret_key";
+const REFRESH_SECRET = process.env.REFRESH_SECRET || "your_secret_key";
+const FORGOT_SECRET = process.env.FORGOT_SECRET || "your_secret_key";
 
 import { User } from "../../models/User.model";
-import { HashService } from "./hash.service";
+import { HashService } from "../../domain/services/hash.service";
 import { Response } from "express";
+import { Console } from "console";
+
+
 
 // auth.service.ts
 export class AuthService {
@@ -17,12 +20,17 @@ export class AuthService {
    * ACCESS TOKENNN GEN AND VERIFY
    */
   static async generateAccessToken(userId: string) {
+
     const accessToken =await  TokenService.generateToken({ userId }, ACCESS_SECRET,"20m")
     return accessToken
   }
 
 
   static async verifyAccessToken(token: string) {
+
+    console.log(ACCESS_SECRET,"ACCESS_SECRET")
+console.log(REFRESH_SECRET,"REFRESH_SECRET")
+console.log(FORGOT_SECRET,"FORGOT_SECRET")
 
     const decoded = await TokenService.verifyToken(token,false,ACCESS_SECRET) as any;
 
@@ -35,6 +43,11 @@ export class AuthService {
    */
 
   static async verifyRefreshToken(token: string) {
+
+    console.log(ACCESS_SECRET,"ACCESS_SECRET")
+console.log(REFRESH_SECRET,"REFRESH_SECRET")
+console.log(FORGOT_SECRET,"FORGOT_SECRET")
+
     
       const decoded = await TokenService.verifyToken(token,false,REFRESH_SECRET) as any;
 
@@ -47,7 +60,7 @@ export class AuthService {
      const refreshToken =await  TokenService.generateToken({ userId }, REFRESH_SECRET,"7d")
    
     this.setRefreshTokenCookie(refreshToken, res);
-
+    console.log(refreshToken,"refreshToken")
     return refreshToken;
     
   }
@@ -58,7 +71,7 @@ export class AuthService {
       httpOnly: true,
       secure: true,
       sameSite: "strict",
-      path: "/api/auth/refresh",
+      
     });
   }
 

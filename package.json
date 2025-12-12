@@ -13,7 +13,9 @@
     "test": "echo \"Error: no test specified\" && exit 1"
   },
   "dependencies": {
+    "@colyseus/h3-transport": "^0.16.3",
     "@colyseus/schema": "^3.0.69",
+    "@colyseus/uwebsockets-transport": "^0.16.10",
     "bcrypt": "^6.0.0",
     "colyseus": "^0.16.5",
     "compression": "^1.8.1",

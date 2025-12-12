@@ -1,12 +1,12 @@
-import LoginAction from "./login.action";
-import RegisterAction from "./register.action";
-import VerifyAction from "./verify.action";
-import LogoutAction from "./logout.action";
-import ResendAction from "./resend.action";
-import RefreshAction from "./refresh.action";
-import ForgotEmailAction from "./forgot/forgotemail.action";
-import ForgotCodeAction from "./forgot/forgotcode.action";
-import ForgotResetAction from "./forgot/forgot.reset.action";
+import LoginAction from "./actions/login.action";
+import RegisterAction from "./actions/register.action";
+import VerifyAction from "./actions/verify.action";
+import LogoutAction from "./actions/logout.action";
+import ResendAction from "./actions/resend.action";
+import RefreshAction from "./actions/refresh.action";
+import ForgotEmailAction from "./actions/forgot/forgotemail.action";
+import ForgotCodeAction from "./actions/forgot/forgotcode.action";
+import ForgotResetAction from "./actions/forgot/forgot.reset.action";
 
 class AuthController {
 

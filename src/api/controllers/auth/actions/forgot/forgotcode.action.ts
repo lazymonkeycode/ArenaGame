@@ -1,7 +1,7 @@
 import { Request, Response } from "express";
-import { AuthError } from "../../../errors/error.handler";
-import { ApiResponse } from "../../../helpers/api.response";
-import { AuthService } from "../../../../domain/services/auth.service";
+import { AuthError } from "../../../../errors/error.handler";
+import { ApiResponse } from "../../../../helpers/api.response";
+import { AuthService } from "../../../../services/auth.service";
 import ForgotAction from "./forgotemail.action";
 
 class ForgotCodeAction extends ForgotAction {

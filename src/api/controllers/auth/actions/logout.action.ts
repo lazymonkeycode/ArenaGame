@@ -1,7 +1,7 @@
 import { Request, Response } from "express";
-import { User } from "../../../models/User.model";
-import { AuthError,JwtTokenError } from "../../errors/error.handler";
-import { ApiResponse } from "../../helpers/api.response";
+import { User } from "../../../../models/User.model";
+import { AuthError,JwtTokenError } from "../../../errors/error.handler";
+import { ApiResponse } from "../../../helpers/api.response";
 
 
 class LogoutAction {

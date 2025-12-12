@@ -1,8 +1,8 @@
 
-import { TokenService } from "../../../../domain/services/jwt/token.service";
-import { AuthError } from "../../../errors/error.handler";
-import { TempToken } from "../../../../models/token.model";
-import { User } from "../../../../models/User.model";
+import { TokenService } from "../../../../../domain/services/jwt/token.service";
+import { AuthError } from "../../../../errors/error.handler";
+import { TempToken } from "../../../../../models/token.model";
+import { User } from "../../../../../models/User.model";
 
 
 

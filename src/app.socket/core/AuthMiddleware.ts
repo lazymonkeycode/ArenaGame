@@ -3,11 +3,14 @@ import {User} from "../../models/User.model";
 import { AuthSocket, AuthTokenPayload } from "../../types/authSocket";
 import type { ExtendedError } from "socket.io/dist/namespace";
 
+
 export const authMiddleware = async (socket: AuthSocket, next: (err?: ExtendedError) => void) => {
   try {
     const token = socket.handshake.auth.token;
     if (!token) return next(new Error("No token provided"));
     //console.log(token,"token socket")
+
+    
     const decoded = jwt.verify(token, process.env.ACCESS_SECRET!) as AuthTokenPayload
     //socket.decoded = decoded;
 

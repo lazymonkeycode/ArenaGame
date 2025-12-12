@@ -16,7 +16,7 @@ export class SocketServer {
     this.connections = new ConnectionManager();
   }
 
-  init(gameServer:any) {
+  init() {
 
     
     this.io.use(async(socket,next)=>await authMiddleware(socket as AuthSocket,next));
@@ -33,7 +33,7 @@ export class SocketServer {
    /*    registerMessagesEvents(this.io, socket, this.connections);
       registerFriendsEvents(this.io, socket, this.connections);
       registerCallsEvents(this.io, socket, this.connections); */
-      registerMatchMakingEvents({io:this.io,socket: authSocket,connections: this.connections,gameServer})
+      registerMatchMakingEvents({io:this.io,socket: authSocket,connections: this.connections})
       
       
       
